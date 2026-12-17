@@ -542,22 +542,16 @@
       btn.textContent = '⏳ Updating...';
 
       try {
-        const response = await fetch(
-          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/.github/workflows/sniper.yml`,
-          { headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github.v3+raw' } }
-        );
-
-        if (!response.ok) throw new Error('Failed to fetch workflow');
-
-        let content = await response.text();
-        content = content.replace(/- cron: '\*\/\d+ 7-23 \* \* \*'/, `- cron: '*/${frequency} 7-23 * * *'`);
-
         const metaResponse = await fetch(
           `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/.github/workflows/sniper.yml`,
           { headers: { 'Authorization': `token ${token}` } }
         );
 
+        if (!metaResponse.ok) throw new Error('Failed to fetch workflow');
+
         const metaData = await metaResponse.json();
+        let content = atob(metaData.content);
+        content = content.replace(/- cron: '\*\/\d+ 7-23 \* \* \*'/, `- cron: '*/${frequency} 7-23 * * *'`);
 
         const updateResponse = await fetch(
           `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/.github/workflows/sniper.yml`,
