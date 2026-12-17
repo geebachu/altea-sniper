@@ -33,7 +33,7 @@ jobs:
           TARGET_URL: ${{ secrets.TARGET_URL }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           PLAYWRIGHT_STORAGE_STATE_JSON: ${{ secrets.PLAYWRIGHT_STORAGE_STATE_JSON }}
-        run: npm run sniper
+        run: npm run sniper:multi
         continue-on-error: true
 
       - name: Send failure notification
