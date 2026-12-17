@@ -294,10 +294,44 @@
       </div>
 
       <div class="section">
-        <div class="info-box">
-          <strong>🚀 Ready to start?</strong><br>
-          Once you've added all your bookings, run: <code>./sniper-multi-local.sh</code><br>
-          The sniper will automatically check and book when each window opens!
+        <div class="section-title">🚀 Start Checking</div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <!-- Local Mode -->
+          <div class="info-box" style="background: #dcfce7; border-left-color: #22c55e;">
+            <strong style="color: #15803d;">💻 Local Mode</strong><br>
+            <small style="color: #15803d;">Runs on your Mac • Frequent checks</small>
+            <div style="margin-top: 15px;">
+              <label style="display: block; margin-bottom: 10px; font-size: 13px;">Check interval:</label>
+              <select id="localInterval" style="width: 100%; padding: 8px; border: 2px solid #22c55e; border-radius: 6px; margin-bottom: 10px;">
+                <option value="2">Every 2 minutes</option>
+                <option value="5" selected>Every 5 minutes</option>
+                <option value="10">Every 10 minutes</option>
+                <option value="15">Every 15 minutes</option>
+              </select>
+              <button class="btn-primary" onclick="startLocal()" style="width: 100%; background: #22c55e;">
+                ▶️ Start Local
+              </button>
+            </div>
+          </div>
+
+          <!-- Cloud Mode -->
+          <div class="info-box" style="background: #dbeafe; border-left-color: #3b82f6;">
+            <strong style="color: #1e40af;">☁️ Cloud Mode</strong><br>
+            <small style="color: #1e40af;">GitHub Actions • 24/7 automatic</small>
+            <div style="margin-top: 15px;">
+              <label style="display: block; margin-bottom: 10px; font-size: 13px;">Check interval:</label>
+              <select id="cloudInterval" style="width: 100%; padding: 8px; border: 2px solid #3b82f6; border-radius: 6px; margin-bottom: 10px;">
+                <option value="2">Every 2 minutes</option>
+                <option value="5" selected>Every 5 minutes</option>
+                <option value="10">Every 10 minutes</option>
+                <option value="15">Every 15 minutes</option>
+              </select>
+              <button class="btn-primary" onclick="startCloud()" style="width: 100%; background: #3b82f6;">
+                ⚙️ Configure Cloud
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -475,6 +509,16 @@
 
     function updateTimestamp() {
       document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+    }
+
+    function startLocal() {
+      const interval = document.getElementById('localInterval').value;
+      alert(`🚀 To start local checking every ${interval} minutes:\n\nRun in terminal:\nnpm run sniper:multi\n\nThe sniper will check every ${interval} minutes (approximately).`);
+    }
+
+    function startCloud() {
+      const interval = document.getElementById('cloudInterval').value;
+      alert(`☁️ To configure cloud checking every ${interval} minutes:\n\n1. Go to: https://github.com/geebachu/altea-sniper/blob/main/.github/workflows/sniper.yml\n\n2. Edit the cron line to:\n*/​${interval} 7-23 * * *\n\n3. Commit changes\n\nThen go to Actions tab and manually trigger when needed!`);
     }
 
     // Load bookings on page load
