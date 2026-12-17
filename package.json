@@ -5,6 +5,7 @@
   "main": "sniper.js",
   "scripts": {
     "sniper": "node sniper.js",
+    "sniper:multi": "node sniper-multi.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

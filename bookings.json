@@ -1,0 +1,31 @@
+{
+  "bookings": [
+    {
+      "id": "booking1",
+      "name": "Advanced Social Play - Dec 17",
+      "url": "https://myaltea.app/booking/evt_jhuLN0mKJSTBJ1PpyGv1_1797543000000",
+      "eventDate": "2026-12-17",
+      "bookingWindowDays": 5,
+      "enabled": true,
+      "booked": false
+    },
+    {
+      "id": "booking2",
+      "name": "Advanced Social Play - Dec 24",
+      "url": "https://myaltea.app/booking/event_placeholder_2",
+      "eventDate": "2026-12-24",
+      "bookingWindowDays": 5,
+      "enabled": false,
+      "booked": false
+    },
+    {
+      "id": "booking3",
+      "name": "Advanced Social Play - Dec 31",
+      "url": "https://myaltea.app/booking/event_placeholder_3",
+      "eventDate": "2026-12-31",
+      "bookingWindowDays": 5,
+      "enabled": false,
+      "booked": false
+    }
+  ]
+}
