@@ -157,6 +157,45 @@ app.post('/api/github/update-workflow', async (req, res) => {
   }
 });
 
+// Trigger GitHub workflow
+app.post('/api/github/trigger-workflow', async (req, res) => {
+  try {
+    const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+    const GITHUB_USERNAME = process.env.GITHUB_USERNAME || 'geebachu';
+
+    if (!GITHUB_TOKEN) {
+      return res.status(400).json({ error: 'GITHUB_TOKEN not set in .env' });
+    }
+
+    const triggerResponse = await fetch(
+      `https://api.github.com/repos/${GITHUB_USERNAME}/altea-sniper/actions/workflows/sniper.yml/dispatches`,
+      {
+        method: 'POST',
+        headers: {
+          'Authorization': `token ${GITHUB_TOKEN}`,
+          'Accept': 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          ref: 'main'
+        })
+      }
+    );
+
+    if (!triggerResponse.ok) {
+      throw new Error(`Failed to trigger workflow: ${triggerResponse.status}`);
+    }
+
+    res.json({
+      success: true,
+      message: 'Workflow triggered successfully'
+    });
+  } catch (error) {
+    console.error('GitHub trigger error:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Scrape booking info from URL
 app.post('/api/scrape-booking', async (req, res) => {
   try {
