@@ -79,6 +79,103 @@ app.delete('/api/bookings/:id', (req, res) => {
   }
 });
 
+// Update GitHub workflow and trigger run
+app.post('/api/github/update-workflow', async (req, res) => {
+  try {
+    const { frequency } = req.body;
+    const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+    const GITHUB_USERNAME = process.env.GITHUB_USERNAME || 'geebachu';
+
+    if (!GITHUB_TOKEN) {
+      return res.status(400).json({ error: 'GITHUB_TOKEN not set in .env' });
+    }
+
+    // 1. Get the workflow file
+    const getResponse = await fetch(
+      `https://api.github.com/repos/${GITHUB_USERNAME}/altea-sniper/contents/.github/workflows/sniper.yml`,
+      {
+        headers: {
+          'Authorization': `token ${GITHUB_TOKEN}`,
+          'Accept': 'application/vnd.github.v3+raw'
+        }
+      }
+    );
+
+    if (!getResponse.ok) {
+      throw new Error(`GitHub API error: ${getResponse.status}`);
+    }
+
+    let workflowContent = await getResponse.text();
+
+    // 2. Update the cron line
+    const cronPattern = /- cron: '\*\/\d+ 7-23 \* \* \*'/;
+    const newCron = `- cron: '*/${frequency} 7-23 * * *'`;
+    workflowContent = workflowContent.replace(cronPattern, newCron);
+
+    // 3. Get current file SHA
+    const metaResponse = await fetch(
+      `https://api.github.com/repos/${GITHUB_USERNAME}/altea-sniper/contents/.github/workflows/sniper.yml`,
+      {
+        headers: {
+          'Authorization': `token ${GITHUB_TOKEN}`,
+          'Accept': 'application/vnd.github.v3+json'
+        }
+      }
+    );
+
+    const metaData = await metaResponse.json();
+
+    // 4. Update the file
+    const updateResponse = await fetch(
+      `https://api.github.com/repos/${GITHUB_USERNAME}/altea-sniper/contents/.github/workflows/sniper.yml`,
+      {
+        method: 'PUT',
+        headers: {
+          'Authorization': `token ${GITHUB_TOKEN}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: `Update workflow frequency to every ${frequency} minutes`,
+          content: Buffer.from(workflowContent).toString('base64'),
+          sha: metaData.sha
+        })
+      }
+    );
+
+    if (!updateResponse.ok) {
+      throw new Error(`Failed to update workflow: ${updateResponse.status}`);
+    }
+
+    // 5. Trigger workflow run
+    const triggerResponse = await fetch(
+      `https://api.github.com/repos/${GITHUB_USERNAME}/altea-sniper/actions/workflows/sniper.yml/dispatches`,
+      {
+        method: 'POST',
+        headers: {
+          'Authorization': `token ${GITHUB_TOKEN}`,
+          'Accept': 'application/vnd.github.v3+json'
+        },
+        body: JSON.stringify({
+          ref: 'main'
+        })
+      }
+    );
+
+    if (!triggerResponse.ok) {
+      throw new Error(`Failed to trigger workflow: ${triggerResponse.status}`);
+    }
+
+    res.json({
+      success: true,
+      frequency,
+      message: `Workflow updated to ${frequency} minutes and triggered`
+    });
+  } catch (error) {
+    console.error('GitHub API error:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Scrape booking info from URL
 app.post('/api/scrape-booking', async (req, res) => {
   try {
