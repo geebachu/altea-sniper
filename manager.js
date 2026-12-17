@@ -79,10 +79,10 @@ app.delete('/api/bookings/:id', (req, res) => {
   }
 });
 
-// Update GitHub workflow and trigger run
+// Update GitHub workflow
 app.post('/api/github/update-workflow', async (req, res) => {
   try {
-    const { frequency } = req.body;
+    const { frequency, trigger } = req.body;
     const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
     const GITHUB_USERNAME = process.env.GITHUB_USERNAME || 'geebachu';
 
@@ -146,29 +146,10 @@ app.post('/api/github/update-workflow', async (req, res) => {
       throw new Error(`Failed to update workflow: ${updateResponse.status}`);
     }
 
-    // 5. Trigger workflow run
-    const triggerResponse = await fetch(
-      `https://api.github.com/repos/${GITHUB_USERNAME}/altea-sniper/actions/workflows/sniper.yml/dispatches`,
-      {
-        method: 'POST',
-        headers: {
-          'Authorization': `token ${GITHUB_TOKEN}`,
-          'Accept': 'application/vnd.github.v3+json'
-        },
-        body: JSON.stringify({
-          ref: 'main'
-        })
-      }
-    );
-
-    if (!triggerResponse.ok) {
-      throw new Error(`Failed to trigger workflow: ${triggerResponse.status}`);
-    }
-
     res.json({
       success: true,
       frequency,
-      message: `Workflow updated to ${frequency} minutes and triggered`
+      message: `Workflow updated to ${frequency} minutes`
     });
   } catch (error) {
     console.error('GitHub API error:', error);

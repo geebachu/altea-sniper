@@ -334,11 +334,11 @@
                   <input type="radio" name="cloudFreq" value="15" style="cursor: pointer;"> 15 min
                 </label>
               </div>
-              <button class="btn-primary" onclick="updateAndRunCloud()" style="width: 100%; background: #3b82f6;">
-                ⚙️ Update & Run
+              <button class="btn-primary" onclick="updateCloud()" style="width: 100%; background: #3b82f6;">
+                ⚙️ Update
               </button>
               <small style="display: block; margin-top: 8px; color: #1e40af; text-align: center;">
-                Updates workflow + starts checking
+                Then click "Go" on a booking to run
               </small>
             </div>
           </div>
@@ -527,7 +527,7 @@
       window.open('https://github.com/geebachu/altea-sniper#how-to-use', '_blank');
     }
 
-    async function updateAndRunCloud() {
+    async function updateCloud() {
       const frequency = document.querySelector('input[name="cloudFreq"]:checked').value;
 
       const btn = event.target;
@@ -538,17 +538,17 @@
         const response = await fetch('/api/github/update-workflow', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ frequency })
+          body: JSON.stringify({ frequency, trigger: false })
         });
 
         const data = await response.json();
 
         if (response.ok) {
-          btn.textContent = '✅ Done!';
-          alert(`✅ Workflow updated!\n\nFrequency: Every ${frequency} minutes\nStatus: Running now\n\nCheck GitHub Actions to monitor:\nhttps://github.com/geebachu/altea-sniper/actions`);
+          btn.textContent = '✅ Updated!';
+          alert(`✅ Workflow updated!\n\nFrequency: Every ${frequency} minutes\n\nNow click "Go" on a booking to trigger it!`);
           setTimeout(() => {
             btn.disabled = false;
-            btn.textContent = '⚙️ Update & Run';
+            btn.textContent = '⚙️ Update';
           }, 2000);
         } else {
           throw new Error(data.error || 'Failed to update workflow');
@@ -557,7 +557,7 @@
         console.error('Error:', error);
         alert(`❌ Error: ${error.message}\n\nMake sure GITHUB_TOKEN is set in your .env file.`);
         btn.disabled = false;
-        btn.textContent = '⚙️ Update & Run';
+        btn.textContent = '⚙️ Update';
       }
     }
 
