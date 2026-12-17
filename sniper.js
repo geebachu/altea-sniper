@@ -87,35 +87,32 @@ async function checkAndClaimSpot(page) {
     const pageTitle = await page.title();
     console.log(`  Page title: ${pageTitle}`);
 
-    // Look for available spot button (adjust selector based on actual DOM)
-    // Try multiple possible selectors
-    const spotButton = await page.$(
-      'button:has-text("Join"), button:has-text("Reserve"), button:has-text("Book"), [data-testid="join-button"], [data-testid="reserve-button"]'
-    );
+    // Look for "Book Now" button
+    const spotButton = await page.$('button:has-text("Book Now")');
 
     if (spotButton) {
-      console.log('✓ Available spot found! Clicking...');
+      console.log('✓ Available spot found! Clicking "Book Now"...');
       await spotButton.click();
-      await page.waitForTimeout(1000);
 
-      // Wait for and handle confirm modal
-      const confirmButton = await page.$(
-        'button:has-text("Confirm"), button:has-text("Yes"), [data-testid="confirm-button"]'
-      );
+      // Wait for modal to appear
+      await page.waitForTimeout(2000);
+
+      // Look for "Confirm Booking" button in the modal
+      const confirmButton = await page.$('button:has-text("Confirm Booking")');
 
       if (confirmButton) {
-        console.log('✓ Confirmation modal appeared. Confirming...');
+        console.log('✓ Confirmation modal appeared. Clicking "Confirm Booking"...');
         await confirmButton.click();
 
-        // Wait for success
-        await page.waitForTimeout(2000);
+        // Wait for booking to complete
+        await page.waitForTimeout(3000);
 
         const successMessage = `🎉 Booked at ${new Date().toISOString()}`;
         console.log(successMessage);
         await sendNtfyAlert('Altea Sniper: Booking Success', successMessage);
         return true;
       } else {
-        console.log('⚠️  No confirmation button found. Spot may have been claimed.');
+        console.log('⚠️  No "Confirm Booking" button found. Spot may have been claimed or modal structure changed.');
       }
     } else {
       console.log('  No available spots detected');
