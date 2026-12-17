@@ -10,7 +10,7 @@ on:
 jobs:
   sniper:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
