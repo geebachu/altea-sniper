@@ -282,8 +282,8 @@
                 <th>Name</th>
                 <th>Event Date</th>
                 <th>Status</th>
-                <th>Enabled</th>
-                <th style="width: 120px;">Actions</th>
+                <th style="width: 100px;">Go</th>
+                <th style="width: 80px;">Delete</th>
               </tr>
             </thead>
             <tbody id="bookingsBody">
@@ -382,6 +382,8 @@
         const statusText = booking.booked ? 'Booked ✓' : (status === 'active' ? 'Active 🟢' : 'Waiting');
         const statusClass = booking.booked ? 'status-booked' : (status === 'active' ? 'status-active' : 'status-inactive');
 
+        const isReady = status === 'active' && !booking.booked;
+
         return `
           <tr>
             <td>
@@ -391,15 +393,16 @@
             <td class="booking-date">${new Date(booking.eventDate).toLocaleDateString()}</td>
             <td><span class="status-badge ${statusClass}">${statusText}</span></td>
             <td>
-              <button class="btn-toggle ${booking.enabled ? 'active' : ''}"
-                onclick="toggleBooking('${booking.id}', ${!booking.enabled})">
-                ${booking.enabled ? 'Enabled' : 'Disabled'}
-              </button>
+              ${isReady ? `
+                <button class="btn-primary" onclick="goToLocalStart('${booking.id}')" style="width: 100%; padding: 8px; font-size: 12px;">
+                  🚀 Go
+                </button>
+              ` : `
+                <span style="color: #ccc; font-size: 12px;">-</span>
+              `}
             </td>
             <td>
-              <div class="actions">
-                <button class="btn-danger" onclick="deleteBooking('${booking.id}')">Delete</button>
-              </div>
+              <button class="btn-danger" onclick="deleteBooking('${booking.id}')" style="width: 100%;">Delete</button>
             </td>
           </tr>
         `;
@@ -481,17 +484,9 @@
       }
     }
 
-    async function toggleBooking(id, enabled) {
-      try {
-        await fetch(`/api/bookings/${id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ enabled })
-        });
-        loadBookings();
-      } catch (error) {
-        console.error('Error updating booking:', error);
-      }
+    function goToLocalStart(bookingId) {
+      const booking = document.querySelector(`[data-booking-id="${bookingId}"]`);
+      alert(`🚀 To start searching for: ${booking?.dataset.bookingName || 'this booking'}\n\nRun in your Mac terminal:\n./sniper-multi-local.sh\n\nThe sniper will check every 5-7 seconds and book when available!`);
     }
 
     async function deleteBooking(id) {
