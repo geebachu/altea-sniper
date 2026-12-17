@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#667eea">
+  <title>🎯 Altea Sniper</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .safe-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px 20px 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .content {
+      flex: 1;
+      padding: 30px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      border-left: 4px solid #667eea;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:active {
+      background: #5568d3;
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #333;
+      border: 2px solid #e0e0e0;
+    }
+
+    .btn-secondary:active {
+      background: #f0f0f0;
+      transform: scale(0.98);
+    }
+
+    .btn-link {
+      background: transparent;
+      color: #667eea;
+      border: none;
+      padding: 10px 0;
+      font-size: 13px;
+      justify-content: flex-start;
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .status {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      border: 1px solid #22c55e;
+      color: #15803d;
+    }
+
+    .status .card-title {
+      border-left-color: #22c55e;
+      color: #15803d;
+    }
+
+    .status .card-text {
+      color: #15803d;
+    }
+
+    .emoji {
+      font-size: 20px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+      }
+
+      .container {
+        border-radius: 0;
+        height: 100vh;
+      }
+
+      .header {
+        padding: 60px 20px 25px;
+      }
+
+      .header h1 {
+        font-size: 28px;
+      }
+
+      .content {
+        padding: 20px;
+        gap: 15px;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 12px 16px;
+      }
+    }
+
+    @supports (padding: max(0px)) {
+      body {
+        padding: max(20px, env(safe-area-inset-bottom));
+      }
+
+      .header {
+        padding-top: max(40px, calc(env(safe-area-inset-top) + 20px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="safe-area">
+    <div class="container">
+      <div class="header">
+        <h1>🎯 Altea Sniper</h1>
+        <p>Booking automation dashboard</p>
+      </div>
+
+      <div class="content">
+        <div class="card status">
+          <div class="card-title"><span class="emoji">✅</span> System Active</div>
+          <div class="card-text">
+            Your sniper is running.<br>
+            • Local: Every 5-7 seconds<br>
+            • Cloud: Every 10 minutes
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">⚡</span> Quick Actions</div>
+          <div class="button-group">
+            <button class="btn-primary" onclick="open('https://github.com/geebachu/altea-sniper/actions/workflows/sniper.yml', '_blank')">
+              ▶️ Run Workflow Now
+            </button>
+            <button class="btn-secondary" onclick="open('https://github.com/geebachu/altea-sniper/settings/secrets/actions', '_blank')">
+              🔑 Update Booking URL
+            </button>
+            <button class="btn-secondary" onclick="open('https://ntfy.sh/altea-sniper-test', '_blank')">
+              🔔 View Notifications
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">📱</span> On Your Phone</div>
+          <div class="card-text">
+            <strong>Download ntfy app:</strong><br>
+            Get instant notifications when a spot is found
+          </div>
+          <button class="btn-secondary" onclick="open('https://play.google.com/store/apps/details?id=io.heckel.ntfy', '_blank')" style="margin-top: 10px;">
+            📥 Download ntfy
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">🎯</span> Current Status</div>
+          <div class="card-text">
+            <strong>Workflow:</strong> Every 10 min (7 AM - 11 PM UTC)<br>
+            <strong>Topic:</strong> altea-sniper-test<br>
+            <strong>Local:</strong> Running on MacBook
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">💡</span> Pro Tips</div>
+          <div class="card-text">
+            ✓ Keep ntfy app open to catch alerts instantly<br>
+            ✓ Tap "Run Workflow Now" to check anytime<br>
+            ✓ When a spot is found, ntfy will notify you
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="emoji">🏠</span> Save as App</div>
+          <div class="card-text">
+            Tap your browser menu → "Add to Home screen"<br>
+            This dashboard becomes an app on your phone!
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>🎯 Altea Sniper • Ready to book</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
