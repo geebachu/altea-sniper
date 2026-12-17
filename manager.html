@@ -300,17 +300,16 @@
           <!-- Local Mode -->
           <div class="info-box" style="background: #dcfce7; border-left-color: #22c55e;">
             <strong style="color: #15803d;">💻 Local Mode</strong><br>
-            <small style="color: #15803d;">Runs on your Mac • Frequent checks</small>
+            <small style="color: #15803d;">5-7 sec checks • Your Mac • Frequent</small>
             <div style="margin-top: 15px;">
-              <label style="display: block; margin-bottom: 10px; font-size: 13px;">Check interval:</label>
-              <select id="localInterval" style="width: 100%; padding: 8px; border: 2px solid #22c55e; border-radius: 6px; margin-bottom: 10px;">
-                <option value="2">Every 2 minutes</option>
-                <option value="5" selected>Every 5 minutes</option>
-                <option value="10">Every 10 minutes</option>
-                <option value="15">Every 15 minutes</option>
-              </select>
-              <button class="btn-primary" onclick="startLocal()" style="width: 100%; background: #22c55e;">
-                ▶️ Start Local
+              <p style="font-size: 12px; color: #15803d; margin-bottom: 12px;">
+                Fastest checking for high-demand bookings
+              </p>
+              <button class="btn-primary" onclick="copyLocalCommand()" style="width: 100%; background: #22c55e; margin-bottom: 8px;">
+                📋 Copy Command
+              </button>
+              <button class="btn-secondary" onclick="goToLocalDocs()" style="width: 100%; background: white; border: 2px solid #22c55e; color: #22c55e;">
+                📖 How to Run
               </button>
             </div>
           </div>
@@ -318,17 +317,16 @@
           <!-- Cloud Mode -->
           <div class="info-box" style="background: #dbeafe; border-left-color: #3b82f6;">
             <strong style="color: #1e40af;">☁️ Cloud Mode</strong><br>
-            <small style="color: #1e40af;">GitHub Actions • 24/7 automatic</small>
+            <small style="color: #1e40af;">2-15 min checks • GitHub • 24/7</small>
             <div style="margin-top: 15px;">
-              <label style="display: block; margin-bottom: 10px; font-size: 13px;">Check interval:</label>
-              <select id="cloudInterval" style="width: 100%; padding: 8px; border: 2px solid #3b82f6; border-radius: 6px; margin-bottom: 10px;">
-                <option value="2">Every 2 minutes</option>
-                <option value="5" selected>Every 5 minutes</option>
-                <option value="10">Every 10 minutes</option>
-                <option value="15">Every 15 minutes</option>
-              </select>
-              <button class="btn-primary" onclick="startCloud()" style="width: 100%; background: #3b82f6;">
-                ⚙️ Configure Cloud
+              <p style="font-size: 12px; color: #1e40af; margin-bottom: 12px;">
+                Automatic checking anytime, anywhere
+              </p>
+              <button class="btn-primary" onclick="goToGitHubWorkflow()" style="width: 100%; background: #3b82f6; margin-bottom: 8px;">
+                ⚙️ Configure Workflow
+              </button>
+              <button class="btn-secondary" onclick="goToGitHubActions()" style="width: 100%; background: white; border: 2px solid #3b82f6; color: #3b82f6;">
+                ▶️ Trigger Now
               </button>
             </div>
           </div>
@@ -511,14 +509,23 @@
       document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
     }
 
-    function startLocal() {
-      const interval = document.getElementById('localInterval').value;
-      alert(`🚀 To start local checking every ${interval} minutes:\n\nRun in terminal:\nnpm run sniper:multi\n\nThe sniper will check every ${interval} minutes (approximately).`);
+    function copyLocalCommand() {
+      const cmd = './sniper-multi-local.sh';
+      navigator.clipboard.writeText(cmd).then(() => {
+        alert('✅ Copied! Paste in your Mac terminal to start checking.\n\n' + cmd);
+      });
     }
 
-    function startCloud() {
-      const interval = document.getElementById('cloudInterval').value;
-      alert(`☁️ To configure cloud checking every ${interval} minutes:\n\n1. Go to: https://github.com/geebachu/altea-sniper/blob/main/.github/workflows/sniper.yml\n\n2. Edit the cron line to:\n*/​${interval} 7-23 * * *\n\n3. Commit changes\n\nThen go to Actions tab and manually trigger when needed!`);
+    function goToLocalDocs() {
+      window.open('https://github.com/geebachu/altea-sniper#how-to-use', '_blank');
+    }
+
+    function goToGitHubWorkflow() {
+      window.open('https://github.com/geebachu/altea-sniper/blob/main/.github/workflows/sniper.yml', '_blank');
+    }
+
+    function goToGitHubActions() {
+      window.open('https://github.com/geebachu/altea-sniper/actions/workflows/sniper.yml', '_blank');
     }
 
     // Load bookings on page load
