@@ -1,0 +1,16 @@
+{
+  "name": "altea-sniper",
+  "version": "1.0.0",
+  "description": "Altea Active waitlist sniper for GitHub Actions",
+  "main": "sniper.js",
+  "scripts": {
+    "sniper": "node sniper.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

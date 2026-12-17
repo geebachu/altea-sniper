@@ -1,0 +1,47 @@
+name: Altea Sniper
+
+on:
+  schedule:
+    # Run every 15 minutes during peak hours (adjust as needed)
+    # Format: minute hour day month day-of-week
+    - cron: '*/15 7-23 * * *'
+  workflow_dispatch:
+
+jobs:
+  sniper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Altea Sniper
+        env:
+          TARGET_URL: ${{ secrets.TARGET_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PLAYWRIGHT_STORAGE_STATE_JSON: ${{ secrets.PLAYWRIGHT_STORAGE_STATE_JSON }}
+        run: npm run sniper
+        continue-on-error: true
+
+      - name: Send failure notification
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          curl -X POST \
+            -H "Content-Type: text/plain" \
+            -d "Altea Sniper workflow failed. Check GitHub Actions logs." \
+            https://ntfy.sh/${{ secrets.NTFY_TOPIC }}

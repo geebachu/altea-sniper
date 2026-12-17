@@ -1,0 +1,35 @@
+{
+  "cookies": [
+    {
+      "name": "tz",
+      "value": "America%2FToronto",
+      "domain": "myaltea.app",
+      "path": "/",
+      "expires": 1829061822.066508,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "tz",
+      "value": "America%2FToronto",
+      "domain": "auth.myaltea.app",
+      "path": "/",
+      "expires": 1829061822.796568,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__Secure-firebase.auth.v2",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZF90b2tlbiI6ImV5SmhiR2NpT2lKU1V6STFOaUlzSW10cFpDSTZJamd4T0RBMVpUYzJabVExWm1FeVptUTVNV015WW1Jek9XVTBZamRsWmpBMU5EWTVZbVJrWTJVaUxDSjBlWEFpT2lKS1YxUWlmUS5leUp1WVcxbElqb2lSMmxvWVc0Z1VHVnlaWEpoSWl3aWNHbGpkSFZ5WlNJNkltaDBkSEJ6T2k4dmJHZ3pMbWR2YjJkc1pYVnpaWEpqYjI1MFpXNTBMbU52YlM5aEwwRkRaemh2WTB0TE1rWnlZa3cwWkVGSWIyMVBUMDlMWDAweWNXcGhiemxNU1VoSWFXVk5jMDVyUjJ4c1JWTTRORmhZTm0xamVGWklQWE01Tmkxaklpd2laVzFoYVd4ZmRtVnlhV1pwWldRaU9uUnlkV1VzSW5OdmRYSmpaVjl6YVdkdVgybHVYM0J5YjNacFpHVnlJam9pY0dGemMzZHZjbVFpTENKcGMzTWlPaUpvZEhSd2N6b3ZMM05sWTNWeVpYUnZhMlZ1TG1kdmIyZHNaUzVqYjIwdlozSmxZMjh0Wm1sMGJtVnpjeTF3YkdGMFptOXliU0lzSW1GMVpDSTZJbWR5WldOdkxXWnBkRzVsYzNNdGNHeGhkR1p2Y20waUxDSmhkWFJvWDNScGJXVWlPakUzT1RjMU1qVTROVEVzSW5WelpYSmZhV1FpT2lKQ01VdFdSa1k0T1dOeFZXaENURXhTUTNka1NGbFhSa053U0VNeklpd2ljM1ZpSWpvaVFqRkxWa1pHT0RsamNWVm9Ra3hNVWtOM1pFaFpWMFpEY0VoRE15SXNJbWxoZENJNk1UYzVOelV5TlRnMU1Td2laWGh3SWpveE56azNOVEk1TkRVeExDSmxiV0ZwYkNJNkltUnlMbWRrWVhCQVoyMWhhV3d1WTI5dElpd2labWx5WldKaGMyVWlPbnNpYVdSbGJuUnBkR2xsY3lJNmV5Sm5iMjluYkdVdVkyOXRJanBiSWpFd09UWTFNakV3T1RjeU5EYzJPVE0xTURNMU9DSmRMQ0psYldGcGJDSTZXeUprY2k1blpHRndRR2R0WVdsc0xtTnZiU0pkZlN3aWMybG5ibDlwYmw5d2NtOTJhV1JsY2lJNkltTjFjM1J2YlNKOWZRLmpJU1lKMmlkaWxPcFcwaV9jNVZ1cEY4dzhYNGxfcHR0VFdEcmd4Y1FpNnBYcGRucE5JS3MtelRMUjJsMHg3UmRreXNHWC03ZHozTFg0LTFGdXlfMXR2MVY5alRxNWxtMHcyTkhlM0tGdGJBZjBHWFBWQXpqR0ctbjRHSDY2bS1BOFd0STZ5dWdqdmhkQmxqQnlhNlNNMlVfOWlaRS1wY0ZBNFI5NEN4Q3FQQ2dWTHIxSTBBWkhxYzFZaFRZazhmVjZsaGxrN3QwZkNwRC1SQVNxaXpUZnFZdDJvVkhXVzg0YnFMSlRsOUVLWmRiaWFBdzRGRWE5UkZUWmNIT01wZ1VHQk5BVTVIYVBqbVpmR3hoc0JFd1lyRGdGQ2JUREgtODg0NFFLbzYydDBzYWUycThmMk9YTzFETUJxMnRTMW5NaTN3bU1PaUVWZlF2d29HeHlwTGdlZyIsInJlZnJlc2hfdG9rZW4iOiJBTWYtdkJ3NFNDSmNJOG5tQmhLczFLT19ZVHdIWkdYbk5lV09lVnJoRmo4Y0ptTzdlZlRMV3UtSmZEZUVDT2YwcS01M1VNcmdPS3B3bVBZQU02MExZaXBBR3hqRnhwUlNhczhON0xYQkNOWkVkcl9lbkhRSldtWDJMRFZ2WlYyaER2QU1GazNmRVJlazdMUHlLUWQzOGRkMDNYa0FQdEtXNjVIckdZNWFDMmVvTFpMZU5lQlAxeUxadUFEVG96bzBGSkJxdG1lcUVrSGYyWDkxNlh4d0kwb2pHWVRmbE8yd25naUxpM0JPSVhDWTdPRzhIRmV4UUMzWWwwT211NlhPN2Q5dEhGYlpySG1rSUQ5YzlUcDBWQTNucDA0VXJYcnY3USJ9.HKcqKYTTJDfA_joYADh9Ijqgi4-_m77Hvf32bD-YltY",
+      "domain": ".myaltea.app",
+      "path": "/",
+      "expires": 1798562659.045196,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
