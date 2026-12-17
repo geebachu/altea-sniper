@@ -6,10 +6,12 @@
   "scripts": {
     "sniper": "node sniper.js",
     "sniper:multi": "node sniper-multi.js",
+    "manager": "node manager.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "playwright": "^1.40.0"
+    "playwright": "^1.40.0",
+    "express": "^4.18.2"
   },
   "engines": {
     "node": ">=18.0.0"

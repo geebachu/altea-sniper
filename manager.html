@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altea Sniper - Booking Manager</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px 20px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .content {
+      padding: 30px 20px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="date"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    input[type="date"]:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-danger {
+      background: #ff6b6b;
+      color: white;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-danger:hover {
+      background: #ee5a52;
+    }
+
+    .btn-toggle {
+      background: #f0f0f0;
+      color: #333;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-toggle.active {
+      background: #4ade80;
+      color: white;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f8f9fa;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      color: #333;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    tr:hover {
+      background: #f8f9fa;
+    }
+
+    .booking-name {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .booking-url {
+      font-size: 12px;
+      color: #666;
+      font-family: 'Courier New', monospace;
+      word-break: break-all;
+    }
+
+    .booking-date {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-active {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-inactive {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-booked {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .info-box {
+      background: #f0f7ff;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .form-group {
+        flex-direction: column;
+      }
+
+      input[type="text"],
+      input[type="url"],
+      input[type="date"] {
+        width: 100%;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎯 Altea Sniper - Booking Manager</h1>
+      <p>Manage all your Altea bookings in one place</p>
+    </div>
+
+    <div class="content">
+      <div class="info-box">
+        <strong>📌 How it works:</strong> Add all your Altea booking URLs below with event dates. The sniper will automatically activate checking when each booking window opens (5 days before the event). Set it and forget it!
+      </div>
+
+      <div class="section">
+        <div class="section-title">➕ Add New Booking</div>
+
+        <div class="form-group">
+          <input type="text" id="bookingName" placeholder="Booking name (e.g., Advanced Social Play - Dec 24)">
+          <input type="url" id="bookingUrl" placeholder="Paste booking URL here...">
+          <input type="date" id="bookingDate">
+          <button class="btn-primary" onclick="addBooking()">Add</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">📋 Your Bookings</div>
+
+        <div class="table-container">
+          <table id="bookingsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Event Date</th>
+                <th>Status</th>
+                <th>Enabled</th>
+                <th style="width: 120px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody">
+              <tr class="empty-state"><td colspan="5">No bookings yet. Add one above!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="info-box">
+          <strong>🚀 Ready to start?</strong><br>
+          Once you've added all your bookings, run: <code>./sniper-multi-local.sh</code><br>
+          The sniper will automatically check and book when each window opens!
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Altea Sniper Manager • Bookings auto-saved • Last updated: <span id="lastUpdated">now</span></p>
+    </div>
+  </div>
+
+  <script>
+    async function loadBookings() {
+      try {
+        const response = await fetch('/api/bookings');
+        const bookings = await response.json();
+        renderBookings(bookings);
+        updateTimestamp();
+      } catch (error) {
+        console.error('Error loading bookings:', error);
+      }
+    }
+
+    function getWindowStatus(eventDate, windowDays = 5) {
+      const event = new Date(eventDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const windowStart = new Date(event);
+      windowStart.setDate(windowStart.getDate() - windowDays);
+      windowStart.setHours(0, 0, 0, 0);
+
+      if (today >= windowStart && today <= event) {
+        return 'active';
+      } else if (today > event) {
+        return 'booked';
+      } else {
+        return 'inactive';
+      }
+    }
+
+    function renderBookings(bookings) {
+      const tbody = document.getElementById('bookingsBody');
+
+      if (bookings.length === 0) {
+        tbody.innerHTML = '<tr class="empty-state"><td colspan="5">No bookings yet. Add one above!</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = bookings.map(booking => {
+        const status = booking.booked ? 'booked' : getWindowStatus(booking.eventDate);
+        const statusText = booking.booked ? 'Booked ✓' : (status === 'active' ? 'Active 🟢' : 'Waiting');
+        const statusClass = booking.booked ? 'status-booked' : (status === 'active' ? 'status-active' : 'status-inactive');
+
+        return `
+          <tr>
+            <td>
+              <div class="booking-name">${booking.name}</div>
+              <div class="booking-url">${booking.url}</div>
+            </td>
+            <td class="booking-date">${new Date(booking.eventDate).toLocaleDateString()}</td>
+            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+            <td>
+              <button class="btn-toggle ${booking.enabled ? 'active' : ''}"
+                onclick="toggleBooking('${booking.id}', ${!booking.enabled})">
+                ${booking.enabled ? 'Enabled' : 'Disabled'}
+              </button>
+            </td>
+            <td>
+              <div class="actions">
+                <button class="btn-danger" onclick="deleteBooking('${booking.id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function addBooking() {
+      const name = document.getElementById('bookingName').value;
+      const url = document.getElementById('bookingUrl').value;
+      const date = document.getElementById('bookingDate').value;
+
+      if (!name || !url || !date) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            url,
+            eventDate: date,
+            bookingWindowDays: 5,
+            enabled: true,
+            booked: false
+          })
+        });
+
+        if (response.ok) {
+          document.getElementById('bookingName').value = '';
+          document.getElementById('bookingUrl').value = '';
+          document.getElementById('bookingDate').value = '';
+          loadBookings();
+        }
+      } catch (error) {
+        console.error('Error adding booking:', error);
+        alert('Error adding booking');
+      }
+    }
+
+    async function toggleBooking(id, enabled) {
+      try {
+        await fetch(`/api/bookings/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ enabled })
+        });
+        loadBookings();
+      } catch (error) {
+        console.error('Error updating booking:', error);
+      }
+    }
+
+    async function deleteBooking(id) {
+      if (!confirm('Delete this booking?')) return;
+
+      try {
+        await fetch(`/api/bookings/${id}`, { method: 'DELETE' });
+        loadBookings();
+      } catch (error) {
+        console.error('Error deleting booking:', error);
+      }
+    }
+
+    function updateTimestamp() {
+      document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+    }
+
+    // Load bookings on page load
+    loadBookings();
+    setInterval(updateTimestamp, 1000);
+  </script>
+</body>
+</html>
