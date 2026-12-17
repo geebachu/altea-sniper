@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Altea Sniper Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 30px 20px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    input[type="url"] {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .btn-danger {
+      background: #ff6b6b;
+      color: white;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .btn-danger:hover {
+      background: #ee5a52;
+    }
+
+    .btn-link {
+      background: none;
+      color: #667eea;
+      text-decoration: none;
+      padding: 0;
+      font-weight: 600;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    .booking-list {
+      list-style: none;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .booking-item {
+      padding: 15px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .booking-item:last-child {
+      border-bottom: none;
+    }
+
+    .booking-url {
+      flex: 1;
+      font-size: 13px;
+      color: #666;
+      word-break: break-all;
+      font-family: 'Courier New', monospace;
+    }
+
+    .booking-active {
+      display: inline-block;
+      background: #4ade80;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 20px;
+      color: #999;
+    }
+
+    .empty-state p {
+      margin-bottom: 15px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-buttons button {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .info-box {
+      background: #f0f7ff;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .info-box code {
+      background: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4ade80;
+      margin-right: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .action-buttons button {
+        width: 100%;
+      }
+
+      .input-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎯 Altea Sniper</h1>
+      <p>Booking management dashboard</p>
+    </div>
+
+    <div class="content">
+      <!-- Add Booking Section -->
+      <div class="section">
+        <div class="section-title">➕ Add Booking</div>
+        <div class="input-group">
+          <input
+            type="url"
+            id="bookingUrl"
+            placeholder="Paste booking URL here..."
+            value=""
+          >
+          <button class="btn-primary" onclick="addBooking()">Add</button>
+        </div>
+        <div class="info-box">
+          <strong>Tip:</strong> Enter your Altea booking page URL. Only the active booking (marked in green) is monitored.
+        </div>
+      </div>
+
+      <!-- Active Booking Section -->
+      <div class="section">
+        <div class="section-title"><span class="status-indicator"></span>Active Booking</div>
+        <div id="activeBookingDisplay" class="info-box">
+          No active booking set
+        </div>
+      </div>
+
+      <!-- Bookings List -->
+      <div class="section">
+        <div class="section-title">📋 Your Bookings</div>
+        <ul class="booking-list" id="bookingsList">
+          <div class="empty-state">
+            <p>No bookings added yet</p>
+            <small>Add a booking above to get started</small>
+          </div>
+        </ul>
+      </div>
+
+      <!-- GitHub Integration Section -->
+      <div class="section">
+        <div class="section-title">🔄 GitHub Integration</div>
+        <div class="info-box">
+          <strong>Update GitHub Secret:</strong><br>
+          Your active booking is stored in your browser. When ready, manually update GitHub:
+        </div>
+
+        <div style="margin-bottom: 15px;">
+          <button class="btn-secondary" onclick="copySecretToClipboard()" style="width: 100%; margin-bottom: 10px;">
+            📋 Copy Secret Value
+          </button>
+          <small style="color: #666; display: block; padding: 0 10px;">
+            Then paste into: Settings → Secrets and variables → Actions → TARGET_URL
+          </small>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-primary" onclick="goToGitHubActions()">
+            ▶️ Run Workflow
+          </button>
+          <button class="btn-secondary" onclick="goToGitHubSecrets()">
+            🔑 Manage Secrets
+          </button>
+        </div>
+      </div>
+
+      <!-- Notifications Section -->
+      <div class="section">
+        <div class="section-title">🔔 Notifications</div>
+        <div class="info-box">
+          <strong>ntfy.sh Topic:</strong> <code>altea-sniper-test</code><br><br>
+          Subscribe on your phone to get instant alerts when a spot is found!<br>
+          <button class="btn-link" onclick="goToNtfyTopic()">
+            Visit ntfy.sh topic →
+          </button>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="section">
+        <div class="section-title">⚙️ Settings</div>
+        <button class="btn-secondary" onclick="clearAllData()" style="width: 100%;">
+          🗑️ Clear All Data
+        </button>
+        <small style="color: #999; display: block; margin-top: 10px; text-align: center;">
+          Clears all saved bookings from your browser
+        </small>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Altea Sniper Dashboard • Bookings stored locally • Last updated: <span id="timestamp">never</span></p>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'altea_bookings';
+    const ACTIVE_BOOKING_KEY = 'altea_active_booking';
+    const GITHUB_USERNAME = 'geebachu';
+    const GITHUB_REPO = 'altea-sniper';
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      loadBookings();
+      updateTimestamp();
+    });
+
+    function addBooking() {
+      const url = document.getElementById('bookingUrl').value.trim();
+
+      if (!url) {
+        alert('Please enter a booking URL');
+        return;
+      }
+
+      if (!url.startsWith('http')) {
+        alert('Please enter a valid URL');
+        return;
+      }
+
+      const bookings = getBookings();
+      if (!bookings.includes(url)) {
+        bookings.push(url);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+
+        // Set as active if first booking
+        if (bookings.length === 1) {
+          setActiveBooking(url);
+        }
+      }
+
+      document.getElementById('bookingUrl').value = '';
+      loadBookings();
+    }
+
+    function getBookings() {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return data ? JSON.parse(data) : [];
+    }
+
+    function getActiveBooking() {
+      return localStorage.getItem(ACTIVE_BOOKING_KEY) || '';
+    }
+
+    function setActiveBooking(url) {
+      localStorage.setItem(ACTIVE_BOOKING_KEY, url);
+      loadBookings();
+      updateTimestamp();
+    }
+
+    function removeBooking(url) {
+      let bookings = getBookings();
+      bookings = bookings.filter(b => b !== url);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+
+      const active = getActiveBooking();
+      if (active === url && bookings.length > 0) {
+        setActiveBooking(bookings[0]);
+      } else if (active === url) {
+        localStorage.removeItem(ACTIVE_BOOKING_KEY);
+      }
+
+      loadBookings();
+    }
+
+    function loadBookings() {
+      const bookings = getBookings();
+      const active = getActiveBooking();
+      const list = document.getElementById('bookingsList');
+
+      if (bookings.length === 0) {
+        list.innerHTML = '<div class="empty-state"><p>No bookings added yet</p><small>Add a booking above to get started</small></div>';
+        document.getElementById('activeBookingDisplay').innerHTML = 'No active booking set';
+        return;
+      }
+
+      list.innerHTML = bookings.map(url => `
+        <li class="booking-item">
+          <div>
+            <div class="booking-url">${url}</div>
+            ${url === active ? '<span class="booking-active">ACTIVE</span>' : ''}
+          </div>
+          <div style="display: flex; gap: 8px; flex-shrink: 0;">
+            ${url !== active ? `<button class="btn-secondary" onclick="setActiveBooking('${url.replace(/'/g, "\\'")}')" style="padding: 6px 12px; font-size: 12px;">Activate</button>` : ''}
+            <button class="btn-danger" onclick="removeBooking('${url.replace(/'/g, "\\'")}')" title="Delete">✕</button>
+          </div>
+        </li>
+      `).join('');
+
+      if (active) {
+        document.getElementById('activeBookingDisplay').innerHTML = `
+          <strong>Currently Monitoring:</strong><br>
+          <code style="display: block; margin-top: 8px; word-break: break-all; font-size: 12px;">${active}</code>
+        `;
+      }
+    }
+
+    function copySecretToClipboard() {
+      const active = getActiveBooking();
+      if (!active) {
+        alert('No active booking set');
+        return;
+      }
+
+      navigator.clipboard.writeText(active).then(() => {
+        alert('✅ Copied! Now paste into GitHub:\n\nSettings → Secrets and variables → Actions → TARGET_URL');
+      });
+    }
+
+    function goToGitHubActions() {
+      window.open(`https://github.com/${GITHUB_USERNAME}/${GITHUB_REPO}/actions/workflows/sniper.yml`, '_blank');
+    }
+
+    function goToGitHubSecrets() {
+      window.open(`https://github.com/${GITHUB_USERNAME}/${GITHUB_REPO}/settings/secrets/actions`, '_blank');
+    }
+
+    function goToNtfyTopic() {
+      window.open('https://ntfy.sh/altea-sniper-test', '_blank');
+    }
+
+    function clearAllData() {
+      if (confirm('⚠️ This will delete all saved bookings. Are you sure?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(ACTIVE_BOOKING_KEY);
+        loadBookings();
+        alert('✅ All data cleared');
+      }
+    }
+
+    function updateTimestamp() {
+      const now = new Date().toLocaleTimeString();
+      document.getElementById('timestamp').textContent = now;
+    }
+
+    // Auto-update timestamp
+    setInterval(updateTimestamp, 1000);
+  </script>
+</body>
+</html>
