@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const { chromium } = require('playwright');
 
 const app = express();
 const PORT = 3000;
@@ -73,6 +74,64 @@ app.delete('/api/bookings/:id', (req, res) => {
     fs.writeFileSync(BOOKINGS_FILE, JSON.stringify(data, null, 2));
 
     res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Scrape booking info from URL
+app.post('/api/scrape-booking', async (req, res) => {
+  try {
+    const { url } = req.body;
+
+    if (!url) {
+      return res.status(400).json({ error: 'URL is required' });
+    }
+
+    const browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    await page.goto(url, { waitUntil: 'networkidle' });
+
+    // Extract booking name and date from page
+    const pageTitle = await page.title();
+
+    // Look for the event name in the page content
+    const eventName = await page.evaluate(() => {
+      // Try to find event name in common places
+      const h1 = document.querySelector('h1');
+      const heading = document.querySelector('[class*="title"], [class*="event"], [class*="heading"]');
+      const metaOg = document.querySelector('meta[property="og:title"]');
+
+      if (h1) return h1.textContent;
+      if (heading) return heading.textContent;
+      if (metaOg) return metaOg.getAttribute('content');
+      return null;
+    });
+
+    // Look for event date
+    const eventDate = await page.evaluate(() => {
+      // Look for date patterns like "FRI 24" or similar
+      const text = document.body.innerText;
+      const dateMatch = text.match(/([A-Za-z]{3})\s+(\d{1,2})/);
+
+      // Look for ISO date format
+      const isoMatch = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+
+      if (isoMatch) {
+        return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+      }
+
+      return null;
+    });
+
+    await browser.close();
+
+    res.json({
+      name: eventName || 'Altea Booking',
+      date: eventDate || null
+    });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

@@ -261,8 +261,12 @@
         <div class="section-title">➕ Add New Booking</div>
 
         <div class="form-group">
-          <input type="text" id="bookingName" placeholder="Booking name (e.g., Advanced Social Play - Dec 24)">
           <input type="url" id="bookingUrl" placeholder="Paste booking URL here...">
+          <button class="btn-primary" onclick="autoFillBooking()" id="autoFillBtn">🔍 Auto-fill</button>
+        </div>
+
+        <div class="form-group" style="margin-top: 15px;">
+          <input type="text" id="bookingName" placeholder="Booking name">
           <input type="date" id="bookingDate">
           <button class="btn-primary" onclick="addBooking()">Add</button>
         </div>
@@ -370,13 +374,52 @@
       }).join('');
     }
 
+    async function autoFillBooking() {
+      const url = document.getElementById('bookingUrl').value;
+
+      if (!url) {
+        alert('Please enter a booking URL first');
+        return;
+      }
+
+      const btn = document.getElementById('autoFillBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Loading...';
+
+      try {
+        const response = await fetch('/api/scrape-booking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          document.getElementById('bookingName').value = data.name || '';
+          if (data.date) {
+            document.getElementById('bookingDate').value = data.date;
+          }
+          alert('✅ Booking info loaded! Check the fields and click Add.');
+        } else {
+          alert('Could not auto-fill. Please enter manually.');
+        }
+      } catch (error) {
+        console.error('Error auto-filling:', error);
+        alert('Error loading booking info. Please enter manually.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔍 Auto-fill';
+      }
+    }
+
     async function addBooking() {
       const name = document.getElementById('bookingName').value;
       const url = document.getElementById('bookingUrl').value;
       const date = document.getElementById('bookingDate').value;
 
       if (!name || !url || !date) {
-        alert('Please fill in all fields');
+        alert('Please fill in all fields (use Auto-fill to help)');
         return;
       }
 
