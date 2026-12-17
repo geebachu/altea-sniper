@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#667eea">
-  <title>🎯 Altea Sniper</title>
+  <title>🎯 Altea Sniper - Cloud Manager</title>
   <style>
     * {
       margin: 0;
@@ -14,111 +14,83 @@
       box-sizing: border-box;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       min-height: 100vh;
       padding: 20px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .safe-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
     }
 
     .container {
-      width: 100%;
-      max-width: 500px;
+      max-width: 1000px;
       margin: 0 auto;
       background: white;
-      border-radius: 20px;
+      border-radius: 12px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
     }
 
     .header {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       color: white;
-      padding: 40px 20px 30px;
-      text-align: center;
+      padding: 30px 20px;
     }
 
     .header h1 {
-      font-size: 32px;
+      font-size: 28px;
       margin-bottom: 8px;
-      font-weight: 700;
-    }
-
-    .header p {
-      font-size: 14px;
-      opacity: 0.95;
     }
 
     .content {
-      flex: 1;
       padding: 30px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
     }
 
-    .card {
-      background: #f8f9fa;
-      border-radius: 12px;
-      padding: 20px;
-      border-left: 4px solid #667eea;
+    .section {
+      margin-bottom: 30px;
     }
 
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
       color: #333;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin-bottom: 20px;
     }
 
-    .card-text {
-      font-size: 13px;
-      color: #666;
-      line-height: 1.6;
-      margin-bottom: 12px;
-    }
-
-    .button-group {
+    .form-group {
       display: flex;
-      flex-direction: column;
       gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="date"],
+    input[type="password"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
     }
 
     button {
-      padding: 14px 20px;
+      padding: 10px 20px;
       border: none;
-      border-radius: 10px;
-      font-size: 15px;
+      border-radius: 6px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
       font-family: inherit;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 50px;
     }
 
     .btn-primary {
@@ -126,29 +98,89 @@
       color: white;
     }
 
-    .btn-primary:active {
+    .btn-primary:hover {
       background: #5568d3;
-      transform: scale(0.98);
     }
 
-    .btn-secondary {
-      background: white;
-      color: #333;
+    .btn-danger {
+      background: #ff6b6b;
+      color: white;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-danger:hover {
+      background: #ee5a52;
+    }
+
+    .table-container {
+      overflow-x: auto;
       border: 2px solid #e0e0e0;
+      border-radius: 6px;
     }
 
-    .btn-secondary:active {
-      background: #f0f0f0;
-      transform: scale(0.98);
+    table {
+      width: 100%;
+      border-collapse: collapse;
     }
 
-    .btn-link {
-      background: transparent;
-      color: #667eea;
-      border: none;
-      padding: 10px 0;
-      font-size: 13px;
-      justify-content: flex-start;
+    th {
+      background: #f8f9fa;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+      color: #333;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    tr:hover {
+      background: #f8f9fa;
+    }
+
+    .booking-name {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .booking-url {
+      font-size: 12px;
+      color: #666;
+      font-family: 'Courier New', monospace;
+      word-break: break-all;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-active {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status-inactive {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-booked {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
     }
 
     .footer {
@@ -156,144 +188,450 @@
       padding: 20px;
       text-align: center;
       font-size: 12px;
-      color: #999;
+      color: #666;
       border-top: 1px solid #e0e0e0;
     }
 
-    .status {
-      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
-      border: 1px solid #22c55e;
-      color: #15803d;
+    .info-box {
+      background: #f0f7ff;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #333;
     }
 
-    .status .card-title {
-      border-left-color: #22c55e;
-      color: #15803d;
+    .info-box code {
+      background: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
     }
 
-    .status .card-text {
-      color: #15803d;
+    .cloud-controls {
+      background: #dbeafe;
+      border-left-color: #3b82f6;
+      border-left: 4px solid #3b82f6;
     }
 
-    .emoji {
-      font-size: 20px;
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    @media (max-width: 480px) {
-      body {
-        padding: 0;
-      }
-
-      .container {
-        border-radius: 0;
-        height: 100vh;
-      }
-
-      .header {
-        padding: 60px 20px 25px;
-      }
-
-      .header h1 {
-        font-size: 28px;
-      }
-
-      .content {
-        padding: 20px;
-        gap: 15px;
-      }
-
-      button {
-        font-size: 14px;
-        padding: 12px 16px;
-      }
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 12px;
     }
 
-    @supports (padding: max(0px)) {
-      body {
-        padding: max(20px, env(safe-area-inset-bottom));
+    @media (max-width: 768px) {
+      .form-group {
+        flex-direction: column;
       }
 
-      .header {
-        padding-top: max(40px, calc(env(safe-area-inset-top) + 20px));
+      input[type="text"],
+      input[type="url"],
+      input[type="date"],
+      input[type="password"] {
+        width: 100%;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      th, td {
+        padding: 8px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="safe-area">
-    <div class="container">
-      <div class="header">
-        <h1>🎯 Altea Sniper</h1>
-        <p>Booking automation dashboard</p>
+  <div class="container">
+    <div class="header">
+      <h1>🎯 Altea Sniper - Cloud Manager</h1>
+      <p>Fully independent booking automation</p>
+    </div>
+
+    <div class="content">
+      <!-- GitHub Token Setup -->
+      <div class="section" id="setupSection">
+        <div class="section-title">🔐 GitHub Setup</div>
+        <div class="info-box">
+          <strong>Need GitHub Token:</strong><br>
+          Go to <a href="https://github.com/settings/tokens?type=beta" target="_blank">GitHub Settings</a>, create a token with Workflows + Contents permissions for altea-sniper repo, then paste it here.
+        </div>
+        <div class="form-group">
+          <input type="password" id="githubToken" placeholder="GitHub Personal Access Token">
+          <button class="btn-primary" onclick="saveToken()">✓ Save Token</button>
+        </div>
       </div>
 
-      <div class="content">
-        <div class="card status">
-          <div class="card-title"><span class="emoji">✅</span> System Active</div>
-          <div class="card-text">
-            Your sniper is running.<br>
-            • Local: Every 5-7 seconds<br>
-            • Cloud: Every 10 minutes
-          </div>
+      <!-- Add Booking -->
+      <div class="section">
+        <div class="section-title">➕ Add New Booking</div>
+        <div class="form-group">
+          <input type="text" id="bookingName" placeholder="Booking name (e.g., Advanced Social Play - Dec 24)">
+          <input type="url" id="bookingUrl" placeholder="Paste booking URL here...">
+          <input type="date" id="bookingDate">
+          <button class="btn-primary" onclick="addBooking()">Add</button>
         </div>
+      </div>
 
-        <div class="card">
-          <div class="card-title"><span class="emoji">⚡</span> Quick Actions</div>
-          <div class="button-group">
-            <button class="btn-primary" onclick="open('https://github.com/geebachu/altea-sniper/actions/workflows/sniper.yml', '_blank')">
-              ▶️ Run Workflow Now
-            </button>
-            <button class="btn-secondary" onclick="open('https://github.com/geebachu/altea-sniper/settings/secrets/actions', '_blank')">
-              🔑 Update Booking URL
-            </button>
-            <button class="btn-secondary" onclick="open('https://ntfy.sh/altea-sniper-test', '_blank')">
-              🔔 View Notifications
-            </button>
+      <!-- Cloud Mode Controls -->
+      <div class="section info-box cloud-controls">
+        <strong style="color: #1e40af;">☁️ Cloud Mode Controls</strong><br>
+        <small style="color: #1e40af;">Auto-checking • GitHub • 24/7</small>
+        <div style="margin-top: 15px;">
+          <label style="display: block; margin-bottom: 10px; font-size: 13px; color: #1e40af;">Check frequency:</label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="cloudFreq" value="2"> 2 min
+            </label>
+            <label>
+              <input type="radio" name="cloudFreq" value="5" checked> 5 min
+            </label>
+            <label>
+              <input type="radio" name="cloudFreq" value="10"> 10 min
+            </label>
+            <label>
+              <input type="radio" name="cloudFreq" value="15"> 15 min
+            </label>
           </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span class="emoji">📱</span> On Your Phone</div>
-          <div class="card-text">
-            <strong>Download ntfy app:</strong><br>
-            Get instant notifications when a spot is found
-          </div>
-          <button class="btn-secondary" onclick="open('https://play.google.com/store/apps/details?id=io.heckel.ntfy', '_blank')" style="margin-top: 10px;">
-            📥 Download ntfy
+          <button class="btn-primary" onclick="updateCloud()" style="width: 100%; background: #3b82f6;">
+            ⚙️ Update
           </button>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span class="emoji">🎯</span> Current Status</div>
-          <div class="card-text">
-            <strong>Workflow:</strong> Every 10 min (7 AM - 11 PM UTC)<br>
-            <strong>Topic:</strong> altea-sniper-test<br>
-            <strong>Local:</strong> Running on MacBook
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span class="emoji">💡</span> Pro Tips</div>
-          <div class="card-text">
-            ✓ Keep ntfy app open to catch alerts instantly<br>
-            ✓ Tap "Run Workflow Now" to check anytime<br>
-            ✓ When a spot is found, ntfy will notify you
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span class="emoji">🏠</span> Save as App</div>
-          <div class="card-text">
-            Tap your browser menu → "Add to Home screen"<br>
-            This dashboard becomes an app on your phone!
-          </div>
+          <small style="display: block; margin-top: 8px; color: #1e40af; text-align: center;">
+            Then click "Go" on a booking to run
+          </small>
         </div>
       </div>
 
-      <div class="footer">
-        <p>🎯 Altea Sniper • Ready to book</p>
+      <!-- Bookings Table -->
+      <div class="section">
+        <div class="section-title">📋 Your Bookings</div>
+        <div class="table-container">
+          <table id="bookingsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Event Date</th>
+                <th>Status</th>
+                <th style="width: 100px;">Go</th>
+                <th style="width: 80px;">Delete</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody">
+              <tr class="empty-state"><td colspan="5">No bookings yet. Add one above!</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
+
+    <div class="footer">
+      <p>🎯 Altea Sniper Cloud • Independent & Powerful</p>
+    </div>
   </div>
+
+  <script>
+    const GITHUB_USERNAME = 'geebachu';
+    const GITHUB_REPO = 'altea-sniper';
+
+    function saveToken() {
+      const token = document.getElementById('githubToken').value.trim();
+      if (!token) {
+        alert('Please enter a GitHub token');
+        return;
+      }
+      localStorage.setItem('github_token', token);
+      document.getElementById('setupSection').style.display = 'none';
+      loadBookings();
+      alert('✅ Token saved! (stored in browser session only)');
+    }
+
+    function getToken() {
+      return localStorage.getItem('github_token');
+    }
+
+    function ensureToken() {
+      if (!getToken()) {
+        document.getElementById('setupSection').style.display = 'block';
+        throw new Error('GitHub token not set');
+      }
+      document.getElementById('setupSection').style.display = 'none';
+    }
+
+    async function loadBookings() {
+      try {
+        ensureToken();
+        const token = getToken();
+
+        const response = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/bookings.json`,
+          { headers: { 'Authorization': `token ${token}` } }
+        );
+
+        if (response.ok) {
+          const data = await response.json();
+          const content = JSON.parse(atob(data.content));
+          renderBookings(content.bookings);
+        }
+      } catch (error) {
+        console.error('Error loading bookings:', error);
+      }
+    }
+
+    function getWindowStatus(eventDate) {
+      const event = new Date(eventDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const windowStart = new Date(event);
+      windowStart.setDate(windowStart.getDate() - 5);
+      windowStart.setHours(0, 0, 0, 0);
+
+      if (today >= windowStart && today <= event) return 'active';
+      if (today > event) return 'booked';
+      return 'inactive';
+    }
+
+    function renderBookings(bookings) {
+      const tbody = document.getElementById('bookingsBody');
+
+      if (!bookings || bookings.length === 0) {
+        tbody.innerHTML = '<tr class="empty-state"><td colspan="5">No bookings yet. Add one above!</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = bookings.map(booking => {
+        const status = booking.booked ? 'booked' : getWindowStatus(booking.eventDate);
+        const statusText = booking.booked ? 'Booked ✓' : (status === 'active' ? 'Active 🟢' : 'Waiting');
+        const statusClass = booking.booked ? 'status-booked' : (status === 'active' ? 'status-active' : 'status-inactive');
+        const isReady = status === 'active' && !booking.booked;
+
+        return `
+          <tr>
+            <td>
+              <div class="booking-name">${booking.name}</div>
+              <div class="booking-url">${booking.url}</div>
+            </td>
+            <td>${new Date(booking.eventDate).toLocaleDateString()}</td>
+            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+            <td>
+              ${isReady ? `
+                <button class="btn-primary" onclick="triggerWorkflow('${booking.name}')" style="width: 100%; padding: 8px; font-size: 12px;">
+                  🚀 Go
+                </button>
+              ` : `<span style="color: #ccc; font-size: 12px;">-</span>`}
+            </td>
+            <td>
+              <button class="btn-danger" onclick="deleteBooking('${booking.id}')" style="width: 100%;">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function addBooking() {
+      ensureToken();
+      const name = document.getElementById('bookingName').value;
+      const url = document.getElementById('bookingUrl').value;
+      const date = document.getElementById('bookingDate').value;
+
+      if (!name || !url || !date) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      const token = getToken();
+
+      try {
+        const response = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/bookings.json`,
+          { headers: { 'Authorization': `token ${token}` } }
+        );
+
+        if (!response.ok) throw new Error('Failed to fetch bookings');
+
+        const data = await response.json();
+        const content = JSON.parse(atob(data.content));
+
+        content.bookings.push({
+          id: `booking_${Date.now()}`,
+          name,
+          url,
+          eventDate: date,
+          bookingWindowDays: 5,
+          enabled: true,
+          booked: false
+        });
+
+        const updateResponse = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/bookings.json`,
+          {
+            method: 'PUT',
+            headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: 'Add booking via cloud manager',
+              content: btoa(JSON.stringify(content, null, 2)),
+              sha: data.sha
+            })
+          }
+        );
+
+        if (updateResponse.ok) {
+          document.getElementById('bookingName').value = '';
+          document.getElementById('bookingUrl').value = '';
+          document.getElementById('bookingDate').value = '';
+          loadBookings();
+        }
+      } catch (error) {
+        alert(`Error: ${error.message}`);
+      }
+    }
+
+    async function deleteBooking(bookingId) {
+      if (!confirm('Delete this booking?')) return;
+
+      ensureToken();
+      const token = getToken();
+
+      try {
+        const response = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/bookings.json`,
+          { headers: { 'Authorization': `token ${token}` } }
+        );
+
+        const data = await response.json();
+        const content = JSON.parse(atob(data.content));
+        content.bookings = content.bookings.filter(b => b.id !== bookingId);
+
+        const updateResponse = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/bookings.json`,
+          {
+            method: 'PUT',
+            headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: 'Delete booking via cloud manager',
+              content: btoa(JSON.stringify(content, null, 2)),
+              sha: data.sha
+            })
+          }
+        );
+
+        if (updateResponse.ok) loadBookings();
+      } catch (error) {
+        alert(`Error: ${error.message}`);
+      }
+    }
+
+    async function updateCloud() {
+      ensureToken();
+      const frequency = document.querySelector('input[name="cloudFreq"]:checked').value;
+      const token = getToken();
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = '⏳ Updating...';
+
+      try {
+        const response = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/.github/workflows/sniper.yml`,
+          { headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github.v3+raw' } }
+        );
+
+        if (!response.ok) throw new Error('Failed to fetch workflow');
+
+        let content = await response.text();
+        content = content.replace(/- cron: '\*\/\d+ 7-23 \* \* \*'/, `- cron: '*/${frequency} 7-23 * * *'`);
+
+        const metaResponse = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/.github/workflows/sniper.yml`,
+          { headers: { 'Authorization': `token ${token}` } }
+        );
+
+        const metaData = await metaResponse.json();
+
+        const updateResponse = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/.github/workflows/sniper.yml`,
+          {
+            method: 'PUT',
+            headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: `Update workflow frequency to every ${frequency} minutes`,
+              content: btoa(content),
+              sha: metaData.sha
+            })
+          }
+        );
+
+        if (updateResponse.ok) {
+          btn.textContent = '✅ Updated!';
+          alert(`✅ Workflow updated to every ${frequency} minutes!`);
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = '⚙️ Update';
+          }, 2000);
+        }
+      } catch (error) {
+        alert(`Error: ${error.message}`);
+        btn.disabled = false;
+        btn.textContent = '⚙️ Update';
+      }
+    }
+
+    async function triggerWorkflow(bookingName) {
+      ensureToken();
+      const token = getToken();
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = '⏳ Running...';
+
+      try {
+        const response = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/actions/workflows/sniper.yml/dispatches`,
+          {
+            method: 'POST',
+            headers: {
+              'Authorization': `token ${token}`,
+              'Accept': 'application/vnd.github.v3+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ ref: 'main' })
+          }
+        );
+
+        if (response.ok) {
+          btn.textContent = '✅ Started!';
+          alert(`✅ Workflow triggered for ${bookingName}!\n\nCheck: https://github.com/${GITHUB_USERNAME}/${GITHUB_REPO}/actions`);
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = '🚀 Go';
+          }, 3000);
+        } else {
+          throw new Error(`API returned ${response.status}`);
+        }
+      } catch (error) {
+        alert(`Error: ${error.message}`);
+        btn.disabled = false;
+        btn.textContent = '🚀 Go';
+      }
+    }
+
+    // Load on page load
+    window.addEventListener('load', () => {
+      if (getToken()) {
+        document.getElementById('setupSection').style.display = 'none';
+        loadBookings();
+      }
+    });
+  </script>
 </body>
 </html>
