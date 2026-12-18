@@ -26,15 +26,6 @@
       "bookingWindowDays": 5,
       "enabled": false,
       "booked": false
-    },
-    {
-      "id": "booking_1797550652678",
-      "name": "Advanced Social Play (Courts A, B, C & D)",
-      "url": "https://myaltea.app/booking/evt_jhuLN0mKJSTBJ1PpyGv1_1797634800000",
-      "eventDate": "2026-12-18",
-      "bookingWindowDays": 5,
-      "enabled": true,
-      "booked": false
     }
   ]
 }
